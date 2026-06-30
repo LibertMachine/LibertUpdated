@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libert Machine Corp.</title>
+
+  <style>
+    :root {
+      --green: #009b45;
+      --dark: #101510;
+      --black: #050705;
+      --white: #ffffff;
+      --gray: #d8d8d8;
+      --text: #222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--black);
+      border-bottom: 4px solid var(--green);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      min-height: 620px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 40, 18, 0.75)),
+        url("slide-1.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 80px 24px;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      max-width: 850px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--green);
+    }
+
+    .section {
+      padding: 90px 24px;
+    }
+
+    .section.dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .section.green {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-size: 1.08rem;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .dark .eyebrow {
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 22px;
+      background: var(--green);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+
+    .btn:hover {
+      background: #007f38;
+    }
+
+    .image-panel {
+      min-height: 340px;
+      background:
+        linear-gradient(rgba(0, 120, 54, 0.5), rgba(0, 0, 0, 0.55)),
+        url("slide-2.jpg") center/cover no-repeat;
+      border-radius: 4px;
+    }
+
+    .quote-band {
+      padding: 100px 24px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 80, 35, 0.65)),
+        url("slide-3.jpg") center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .quote-band h2 {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-card {
+      background: #f4f4f4;
+      padding: 32px;
+      border-left: 6px solid var(--green);
+    }
+
+    .contact-card ul {
+      list-style: none;
+    }
+
+    .contact-card li {
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 130px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 15px 22px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--black);
+      color: var(--gray);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav a {
+        margin: 0 9px;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">Libert Machine Corp.</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#service">Service & Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>
+        Small enough to be nimble.
+        <span>Big enough to be valuable.</span>
+        Limited quantities, not limited quality.
+      </h1>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container grid">
+      <div>
+        <div class="eyebrow">About Libert Machine</div>
+        <h2>Precision machining since 1971.</h2>
+      </div>
+
+      <div>
+        <p>
+          Located in Green Bay, Wisconsin, Libert Machine Corp. focuses on small-run machining and prototyping solutions.
+          Unlike mass production machine shops, Libert’s job-shop design is able to respond to customers who require
+          defect-free, critical-tolerance parts and assemblies in limited numbers.
+        </p>
+        <p>
+          Since 1971, people have come to trust in the knowledge, turnaround speed, craftsmanship and attention to detail
+          of Libert.
+        </p>
+        <p>
+          Whether creating OEM components, or repairing existing products, we’re small enough to be nimble, yet big enough
+          to be a valuable part of your business.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="capabilities">
+    <div class="container grid">
+      <div class="image-panel"></div>
+
+      <div>
+        <div class="eyebrow">Our Capabilities</div>
+        <h2>Custom machine solutions built around real expertise.</h2>
+        <p>
+          Libert custom machine solutions can be found in industries across North America, from converting, printing,
+          and pulp & paper, to automotive, marine, mining and construction.
+        </p>
+        <p>
+          We have the equipment needed for detailed CNC machining, component rebuilding and existing part repair.
+          More importantly, we have talented people who take the time.
+        </p>
+        <a class="btn" href="#contact">Request Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <h2>Talent is still the most valuable tool.</h2>
+  </section>
+
+  <section class="section" id="service">
+    <div class="container grid">
+      <div>
+        <div class="eyebrow">Service & Support</div>
+        <h2>Libert High-Speed Shear Parts and Service</h2>
+      </div>
+
+      <div>
+        <p>
+          The Libert High-Speed Shear is a product originally engineered and manufactured for aerospace customers before
+          being taken to the wider industrial market.
+        </p>
+        <p>
+          Although Libert no longer manufactures the High-Speed Shear, many are still in use today. Libert continues to
+          support these quality shears by providing parts and service to those who own one.
+        </p>
+        <a class="btn" href="#contact">Contact Service</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section green" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2>Contact Libert Machine</h2>
+        <p>For machining, repair, prototyping, service, or support, reach out to our team.</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Contact Information</h3>
+        <br />
+        <ul>
+          <li>Phone: 920.432.2408</li>
+          <li>Fax: 920.432.2904</li>
+          <li>Email: libertmachine@libertmachine.com</li>
+          <li>
+            Libert Machine Corp.<br />
+            318 N. Roosevelt St.<br />
+            Green Bay, WI 54301
+          </li>
+        </ul>
+
+        <br />
+
+        <form>
+          <input type="text" placeholder="Name" />
+          <input type="email" placeholder="Email" />
+          <input type="text" placeholder="Company" />
+          <textarea placeholder="Message"></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ©2026 Libert Machine Corp. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
